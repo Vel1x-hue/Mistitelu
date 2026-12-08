@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: mistiteli
+    runtime: static
+    buildCommand: ''
+    staticPublishPath: .
