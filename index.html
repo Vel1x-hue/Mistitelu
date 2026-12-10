@@ -1035,5 +1035,68 @@ function mal(x,y,px){sprite(SP.CV,MALP,x,y,px,0);const y0=y-4.5*px;R(x-px*1.1,y0
 #scr:has(.dlg) .dlg #tx{color:#fff;text-shadow:0 1px 2px #000}
 </style>
 
+
+<style id="mistiteli-ui-clean-rebuild">
+/* New minimal HUD: remove every previous in-game overlay, map widget and desktop hint panel. */
+#hud,#game-panel,#pc-controls,#boss-ui{display:none!important;visibility:hidden!important;pointer-events:none!important}
+#dash,#ab{width:64px!important;height:64px!important;border-radius:20px!important;box-shadow:0 4px 16px #0009!important;backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
+#dash{right:14px!important;bottom:14px!important}
+#ab{right:88px!important;bottom:14px!important}
+#dash::after,#ab::after{font:700 9px Arial,sans-serif!important;letter-spacing:.5px}
+#clean-hud{position:absolute;z-index:20;left:9px;top:9px;width:min(48%,210px);display:none;pointer-events:none;color:#fff;font:700 12px/1.2 Arial,sans-serif;text-shadow:0 1px 3px #000,1px 1px 2px #000}
+#clean-hud .ch-coins{display:inline-flex;align-items:center;gap:5px;padding:5px 8px;border:1px solid #ffffff55;border-radius:9px;background:rgba(12,18,28,.88);color:#ffd75a;font-size:12px;margin-bottom:5px}
+#clean-hud .ch-health{padding:6px 8px;border:1px solid #ffffff55;border-radius:9px;background:rgba(12,18,28,.88)}
+#clean-hud .ch-healthline{display:flex;justify-content:space-between;gap:8px;margin-bottom:4px;font-size:10px;color:#eaf2ff}
+#clean-hud .ch-track{height:8px;border-radius:8px;background:#222b37;border:1px solid #ffffff55;overflow:hidden}
+#clean-hud .ch-fill{height:100%;width:100%;border-radius:8px;background:linear-gradient(90deg,#20a45a,#72e69a);transition:width .12s linear}
+#clean-boss{position:absolute;z-index:19;left:0;right:0;top:11.5%;display:none;padding:0 8px;pointer-events:none}
+#clean-boss .cb-name{text-align:center;color:#fff;font:700 11px/1.2 Arial,sans-serif;text-shadow:0 2px 3px #000;margin-bottom:4px}
+#clean-boss .cb-track{height:12px;border:2px solid #eee;border-radius:3px;background:#25202a;box-shadow:0 2px 5px #0009;overflow:hidden}
+#clean-boss .cb-fill{height:100%;width:100%;background:linear-gradient(90deg,#a90019,#f44336,#ff795d);transition:width .12s linear}
+#clean-toast{position:absolute;z-index:21;left:8%;right:8%;top:24%;display:none;padding:9px 12px;border:1px solid #ffcf65;border-radius:10px;background:rgba(18,22,32,.94);color:#fff;text-align:center;font:700 13px/1.35 Arial,sans-serif;white-space:normal;overflow-wrap:anywhere;word-break:normal;box-shadow:0 4px 14px #0008;pointer-events:none}
+/* No minimap/radar surfaces in the gameplay viewport. */
+#box #minimap,#box #mini-map,#box #map,#box .minimap,#box .mini-map,#box .map,#box #radar,#box .radar,#box [data-minimap],#box [id*="minimap" i],#box [class*="minimap" i],#box [id*="radar" i],#box [class*="radar" i]{display:none!important;visibility:hidden!important}
+.dlg{left:4%!important;right:4%!important;bottom:3%!important;max-height:43%!important;overflow-y:auto!important;overflow-wrap:anywhere!important;word-break:normal!important}
+@media (hover:hover) and (pointer:fine){#clean-hud{width:190px}}
+@media(max-width:420px){#clean-hud{left:7px;top:7px;width:47%;font-size:11px}#clean-boss{top:12.5%;padding:0 6px}#clean-boss .cb-track{height:11px}#clean-toast{top:24%;font-size:12px}}
+</style>
+<script id="mistiteli-ui-clean-rebuild-script">
+(function(){
+ const box=document.getElementById('box');
+ // Remove old HUDs instead of stacking a new design on top of them.
+ ['hud','game-panel','pc-controls','boss-ui'].forEach(id=>{const el=document.getElementById(id);if(el)el.remove()});
+ const clean=document.createElement('div');clean.id='clean-hud';clean.innerHTML='<div class="ch-coins">🟡 <span id="ch-coins-value">0</span></div><div class="ch-health"><div class="ch-healthline"><span>ЗДОРОВЬЕ</span><b id="ch-hp-value">—</b></div><div class="ch-track"><div class="ch-fill" id="ch-hp-fill"></div></div></div>';
+ const boss=document.createElement('div');boss.id='clean-boss';boss.innerHTML='<div class="cb-name" id="cb-name">БОСС</div><div class="cb-track"><div class="cb-fill" id="cb-fill"></div></div>';
+ const toast=document.createElement('div');toast.id='clean-toast';
+ box.append(clean,boss,toast);
+ const $=id=>document.getElementById(id);let lastToast='';
+ const mapLike=n=>{if(!n||n===box||n===cv||n===scr||n===clean||n===boss||n===toast)return false;const s=((n.id||'')+' '+(typeof n.className==='string'?n.className:'')+' '+(n.getAttribute&&n.getAttribute('data-role')||'')).toLowerCase();return /(mini.?map|map.?mini|radar)/.test(s)};
+ const purge=()=>{box.querySelectorAll('*').forEach(n=>{if(mapLike(n))n.remove()});};
+ purge();new MutationObserver(purge).observe(box,{childList:true,subtree:true});
+ const prevDraw=draw;
+ draw=function(){prevDraw();
+  const gameplay=!!(S&&scr.style.display==='none'&&['play'].includes(state));
+  if(gameplay){g.save();g.fillStyle='#111a27';g.fillRect(0,0,W,22);g.restore();}
+  clean.style.display=gameplay?'block':'none';
+  const cutscene=!!(['cut','cut2','cut3','cut4'].includes(state));
+  const b=gameplay&&S.en?S.en.find(e=>e.t==='B'):null;
+  boss.style.display=b&&!cutscene?'block':'none';
+  if(gameplay){
+   $('ch-coins-value').textContent=String(typeof coins!=='undefined'?coins:0);
+   const hp=Math.max(0,Number(S.p.hp)||0),max=Math.max(1,Number(S.c.hp)||1);
+   $('ch-hp-value').textContent=Math.ceil(hp)+' / '+Math.ceil(max);
+   $('ch-hp-fill').style.width=Math.max(0,Math.min(100,hp/max*100))+'%';
+   $('ch-hp-fill').style.background=hp/max<.3?'linear-gradient(90deg,#a91320,#ff6868)':'linear-gradient(90deg,#20a45a,#72e69a)';
+   if(b){$('cb-name').textContent=S.bn||'БОСС';$('cb-fill').style.width=Math.max(0,Math.min(100,b.hp/Math.max(1,b.mh)*100))+'%'}
+   let message='';
+   if(S.nb)message='Внимание! На улицах появилась банда преступников!';
+   else if(S.bomb&&S.bomb.ph==='defuse')message='Доберись до входа в школу!';
+   if(message){toast.textContent=message;toast.style.display='block';lastToast=message}else{toast.style.display='none';lastToast=''}
+  }else{toast.style.display='none'}
+ };
+ // Ability and dash controls remain available on touch devices; keyboard hints are intentionally absent.
+})();
+</script>
+
 </body>
 </html>
