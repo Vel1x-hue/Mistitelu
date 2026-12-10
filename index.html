@@ -260,9 +260,9 @@ const _d4=draw;draw=function(){if(!S)return _d4();const now=performance.now(),dt
  R(0,20,W-49,S.boss?22:14,'#000');R(3,2,42,5,'#fff');R(4,3,40,3,'#222');R(4,3,Math.max(0,40*p.hp/c.hp),3,p.hp>c.hp*.35?'#43a047':'#e53935');
  g.fillStyle='#ffd54f';g.fillText(S.free?'Свободный город':(side=='hero'?'Освобождено ':'Захвачено ')+Math.min(S.kills,S.goal)+'/'+S.goal,50,8);
  g.fillStyle='#fff';g.fillText(sted(p)||'—',3,17);g.textAlign='right';g.fillStyle='#ffd54f';g.fillText('$'+coins,W-3,17);g.textAlign='left';g.fillStyle='#90caf9';g.fillText(dist(p),3,25);
- if(S.boss){const B=S.en.find(e=>e.t=='B');g.fillStyle='#ff8a80';g.fillText(S.bn,3,32);if(B)R(3,35,Math.max(0,80*B.hp/B.mh),3,'#e53935')}
- const mx=W-42,my=21,k=.06,yy=y=>my+(y+NH)*k,xx=x=>mx+x*k;R(W-50,20,50,90,'#000');R(mx,my,40,Math.round((WH+NH)*k),'#1b1b2a');R(mx,my,40,Math.round((NH-30)*k),'#1d2130');R(mx,yy(SEA),40,Math.round((WH-SEA)*k),'#12324f');R(mx,yy(120),7,Math.round(580*k),'#1e2b1d');
- RDS.forEach(r=>r[0]=='h'?R(xx(r[2]),yy(r[1]),Math.max(1,Math.round((r[3]-r[2])*k)),1,'#889'):R(xx(r[1]),yy(r[2]),1,Math.max(1,Math.round((r[3]-r[2])*k)),'#889'));R(mx,yy(-26),40,1,'#c66');R(xx(412),yy(-30),2,3,'#ffd54f');
+ if(S.boss){const B=S.en.find(e=>e.t=='B');g.fillStyle='#ff8a80';g.fillText(S.bn,3,32)}
+ const mx=W-32,my=H-59,k=.04,yy=y=>my+(y+NH)*k,xx=x=>mx+x*k;R(W-35,H-62,35,62,'#000b');R(mx,my,28,Math.round((WH+NH)*k),'#1b1b2a');R(mx,my,28,Math.round((NH-30)*k),'#1d2130');R(mx,yy(SEA),28,Math.round((WH-SEA)*k),'#12324f');R(mx,yy(120),5,Math.round(580*k),'#1e2b1d');
+ RDS.forEach(r=>r[0]=='h'?R(xx(r[2]),yy(r[1]),Math.max(1,Math.round((r[3]-r[2])*k)),1,'#889'):R(xx(r[1]),yy(r[2]),1,Math.max(1,Math.round((r[3]-r[2])*k)),'#889'));R(mx,yy(-26),28,1,'#c66');R(xx(412),yy(-30),2,3,'#ffd54f');
  LM.forEach(l=>{if(l[2])R(xx(l[0]),yy(l[1]),3,3,l[5])});S.en.forEach(e=>R(Math.round(xx(e.x)),Math.round(yy(e.y)),e.t=='B'?3:1,e.t=='B'?3:1,'#f44'));if(Math.floor(tm*4)%2)R(Math.round(xx(p.x))-1,Math.round(yy(p.y))-1,3,3,'#fff');
  if(S.nb){R(8,46,W-16,19,'#b71c1c');g.textAlign='center';g.fillStyle='#fff';g.fillText('Оповещение:',W/2,54);g.fillText('Дубковские стали дебоширить!',W/2,62)}
  g.restore()};
@@ -507,7 +507,7 @@ function c3Render(){const now=performance.now(),dt=Math.min(.05,(now-lt9)/1000);
  else{R(0,0,W,H,'#263238');R(0,150,W,106,'#37474f');const k=t-6.8,fl=k<.5&&Math.floor(k*20)%2==0;if(k>.3)sprite(SP.I,SUITS[0].pal,72,125,6,fl);for(let i=0;i<10;i++)if(Math.floor((t*8+i)%3)==0)R(40+i*7,60+((t*40+i*13)%60),1,1,'#ffeb3b');cap('1990. Появился Железный физрук')}}
 const _d9=draw;draw=function(){if(state=='cut3'&&c3){hudEl.style.display='none';c3Render();return}_d9()};
 const _d10=draw;draw=function(){_d10();if(!S||!window.STORY_ON||state=='menu'||state=='cut3')return;
- if(!HD.h8){const e=document.createElement('div');e.id='h8';e.style.cssText='left:2%;top:13.6%;color:#ff5252;white-space:nowrap';hudEl.appendChild(e);HD.h8=e}
+ if(!HD.h8){const e=document.createElement('div');e.id='h8';e.style.cssText='left:3%;right:3%;top:20.8%;color:#ff6b6b;white-space:nowrap;text-align:center';hudEl.appendChild(e);HD.h8=e}
  const bm=S.bomb;let tx='';if(bm&&bm.ph!='done'){const m=Math.max(0,bm.t);tx='БОМБА '+Math.floor(m/60)+':'+('0'+Math.floor(m%60)).slice(-2)+(bm.ph=='defuse'?' · иди ко входу в школу':'')}
  if(HD.h8.textContent!=tx)HD.h8.textContent=tx;
  HD.h1.textContent='Ур.'+stLv+' · '+HD.h1.textContent;
@@ -873,5 +873,54 @@ const _shop5=shop;shop=function(i){if(i&&window.CH3&&window.STORY_ON)return shop
 const _st70=start;start=function(){_st70();if(!(window.STORY_ON&&window.CH3))return;const c=S.c;c.hp+=30*WS3.hp;c.dmg*=1+.12*WS3.dmg;c.spd*=1+.04*WS3.spd;c.ab=[c.ab[0],c.ab[1],c.ab[2]*(1-.08*WS3.cd),c.ab[3],c.ab[4]];S.p.hp=c.hp;S.mg={}};
 menu();
 </script>
+
+
+<script id="claude-coin-refund">
+const _st91=start;
+start=function(){_st91();if(S){S.coin0=coins;S.perm=0;S.coinRev=0}};
+const _buy0=buy;
+buy=function(k,i){const c0=coins;_buy0(k,i);if(S)S.perm=(S.perm||0)+(c0-coins)};
+const _buyW0=buyW;
+buyW=function(k){const c0=coins;_buyW0(k);if(S)S.perm=(S.perm||0)+(c0-coins)};
+const _buy30=buy3;
+buy3=function(k){const c0=coins;_buy30(k);if(S)S.perm=(S.perm||0)+(c0-coins)};
+const _e91=end;
+end=function(w){if(!w&&S&&S.coin0!=null&&!S.coinRev){S.coinRev=1;coins=Math.max(0,S.coin0-(S.perm||0));sv()}_e91(w)};
+</script>
+
+<style id="mistiteli-ui-refresh">
+#scr{background:radial-gradient(ellipse at 50% 0%,rgba(36,67,112,.96),rgba(8,12,24,.98) 72%)!important;gap:12px;padding:clamp(16px,4vw,24px);}
+#scr.main-menu{justify-content:center;gap:clamp(12px,2.5dvh,22px);}
+#scr.main-menu h1{font-family:'Russo One','Arial Black',Arial,sans-serif;font-size:clamp(34px,9vw,48px);letter-spacing:2px;color:#f5f8ff;text-shadow:0 3px 0 #174a83,0 0 22px #36a9ff;}
+#scr.main-menu .menu-kicker{font-family:'Russo One',Arial,sans-serif;color:#9ecfff;font-size:12px;letter-spacing:2px;text-transform:uppercase;}
+#scr.main-menu .menu-sub{font-family:'Russo One',Arial,sans-serif;color:#c5d3e6;font-size:13px;max-width:290px;line-height:1.45;}
+#scr.main-menu .btn{max-width:330px;min-height:58px;border:1px solid rgba(160,205,255,.42);border-radius:13px;background:linear-gradient(135deg,rgba(35,58,91,.98),rgba(17,27,48,.98));box-shadow:0 5px 16px #0006;font-family:'Russo One',Arial,sans-serif;font-size:17px;letter-spacing:.3px;padding:12px 14px;text-align:left;}
+#scr.main-menu .btn.hero{border-color:#39b9ff;background:linear-gradient(110deg,#124b78,#182d4d);}
+#scr.main-menu .btn.future{border-color:#a78bfa;background:linear-gradient(110deg,#39266c,#1d2347);}
+#scr.main-menu .btn.shop{border-color:#e4b84e;background:linear-gradient(110deg,#574018,#2c2630);}
+#scr.main-menu .btn small{font-family:Arial,sans-serif;font-size:12px;color:#d4dfef;font-weight:400;letter-spacing:0;margin-top:5px;}
+#scr.main-menu .menu-footer{font:12px Arial,sans-serif;color:#8190a8;margin-top:2px;}
+#boss-ui{position:absolute;z-index:4;left:3%;right:3%;top:15.7%;height:9px;display:none;pointer-events:none;border:1px solid #fff9;border-radius:20px;background:#1a1016;overflow:hidden;box-shadow:0 2px 6px #0009;}
+#boss-ui-fill{height:100%;width:100%;border-radius:20px;background:linear-gradient(90deg,#ff4242,#ff8a65);transition:width .12s linear;}
+#hud #h4{top:11.8%!important;left:3%!important;font-size:clamp(11px,3.2vw,15px)!important;}
+#hud #h8{top:20.1%!important;left:3%!important;right:3%!important;text-align:center;font-size:clamp(12px,3.5vw,16px)!important;font-weight:bold;text-shadow:0 1px 3px #000;}
+#dash{border-radius:18px;box-shadow:0 4px 14px #0008;}
+@media(max-height:650px){#scr.main-menu{gap:8px}#scr.main-menu .btn{min-height:48px;padding:8px 12px}#scr.main-menu h1{font-size:30px}}
+</style>
+<script>
+(function(){
+ const box=document.getElementById('box');
+ const boss=document.createElement('div');boss.id='boss-ui';boss.innerHTML='<div id="boss-ui-fill"></div>';box.appendChild(boss);
+ const fill=boss.firstElementChild;
+ const oldDraw=draw;
+ draw=function(){oldDraw();const active=!!(S&&S.boss&&S.en&&S.en.some(e=>e.t==='B')&&scr.style.display==='none'&&state!=='cut'&&state!=='cut2'&&state!=='cut3');boss.style.display=active?'block':'none';if(active){const b=S.en.find(e=>e.t==='B');fill.style.width=(Math.max(0,Math.min(1,b.hp/Math.max(1,b.mh)))*100)+'%';}};
+ const oldMenu=menu;
+ menu=function(){free=0;enterMode(0);window.CH2=0;window.CH3=0;state='menu';show(`<div class="menu-kicker">Игра о героях и злодеях</div><h1>МИСТИТЕЛИ</h1><div class="menu-sub">Таганрог нуждается в защитниках. Выбери свою историю.</div><button class="btn hero" onclick="storyMenu()">СЮЖЕТ<small>История Железного физрука · главы и уровни</small></button><button class="btn future" onclick="pickSide()">БУДУЩЕЕ 2037<small>Выбери сторону: герои или злодеи</small></button><button class="btn shop" onclick="shop(0)">МАГНИТ · ${coins} монет<small>Улучшения и усиления</small></button>${maxCh>=10?`<button class="btn future" onclick="free=1;pickSide()">ОТКРЫТЫЙ МИР<small>Свободное исследование города</small></button>`:''}<button class="btn" style="min-height:42px;text-align:center;font-size:13px;background:#171d2b" onclick="resetAll()">СБРОСИТЬ ПРОГРЕСС</button><div class="menu-footer">Мистители · версия 8</div>`);scr.classList.add('main-menu');};
+ const oldShow=show;
+ show=function(h){scr.classList.remove('main-menu');oldShow(h)};
+ menu();
+})();
+</script>
+
 </body>
 </html>
